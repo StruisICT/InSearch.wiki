@@ -1,1 +1,31 @@
-Welcome to the InSearch wiki!
+# InSearch
+
+**Real-time, content-aware file search.** Free software from [Struis ICT](https://struisict.com).
+
+InSearch finds files on disk **and** searches *inside* them, streaming matches as it goes. It's built for logs and documents: search plain text (`txt`, `xml`, `json`, `log`, …) plus `pdf`, `docx`, and `xls`/`xlsx`/`ods`, with matches reported **per line** or **per timestamp-to-timestamp block**. Everything runs locally — no accounts, no network.
+
+## Pages
+
+- **[Installation](Installation)** — MSI, standalone exe, Linux, and the Explorer right-click entry
+- **[Usage](Usage)** — search modes, filters, watch mode, result actions, saved searches, the CLI
+- **[Supported formats](Supported-Formats)** — what InSearch can search inside
+- **[Security & privacy](Security-and-Privacy)** — how untrusted files are handled
+- **[Building from source](Building-from-Source)**
+- **[FAQ](FAQ)**
+
+## At a glance
+
+| | |
+|---|---|
+| **Search** | live search-as-you-type · watch-folders (log-tailing) · line & timestamp-block modes |
+| **Query** | substring · regex · all-words (AND) · any-words (OR) · exclude (NOT) · whole-word · case modes · match highlighting |
+| **Formats** | plain text/logs, plus `pdf`, `docx`, `xls`/`xlsx`/`ods` |
+| **Filters** | filename glob/regex · extension · size · modified date |
+| **Results** | open / reveal / copy · export CSV·JSON·text · in-place filter · recent + saved searches |
+| **Integration** | Explorer "Search with InSearch" (files & folders) · dark + warm-white light themes |
+| **Platforms** | Windows (MSI + exe), Linux (portable tarball) |
+| **License** | MIT |
+| **Source** | <https://github.com/StruisICT/InSearch> |
+
+---
+© Struis ICT — <https://struisict.com> · [Buy me a coffee ☕](https://buymeacoffee.com/struis112)
