@@ -6,6 +6,9 @@ Yes — choose **Regex** as the match mode. It uses Rust's `regex` engine (chara
 **How do I search a folder straight from Explorer?**
 Enable it once in **⚙ Settings → Explorer integration**, then right-click a folder → **Search with InSearch** (Windows 11: under *Show more options*). See [Installation](Installation#enable-the-explorer-search-with-insearch-entry).
 
+**Which version am I running?**
+Click **ℹ About** (top-right). It shows the version, plus links to Struis ICT, the source, the license, and a *Buy me a coffee* link.
+
 **Does it search inside PDFs / Word / Excel files?**
 Yes — `pdf`, `docx`, and `xls`/`xlsx`/`ods` are decoded to text and searched. PDF results depend on the PDF containing real text (scanned images have none). See [Supported formats](Supported-Formats).
 

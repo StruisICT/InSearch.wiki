@@ -8,7 +8,7 @@ Pre-built binaries are attached to every [GitHub Release](https://github.com/Str
 
 **Standalone** — prefer no installer? Download `InSearch.exe` (the GUI) and/or `insearch-cli.exe` and run them from anywhere.
 
-> **winget** is planned: `winget install StruisICT.InSearch`.
+> **winget** — a manifest has been submitted to the community repository (pending moderator review). Once merged: `winget install StruisICT.InSearch`.
 
 ### Enable the Explorer "Search with InSearch" entry
 

@@ -72,6 +72,14 @@ Switch the results **View** between **Compact** (File · Line · Match) and **De
 - **🕘 Recent** — reuse a recent query.
 - **★ Saved** — save the current query, options, **filters**, and folders under a name and restore it all later. Loading a saved search replaces your current filters with the saved set (and opens the Filters panel if it carries any). Recents and saved searches persist between sessions.
 
+## Toolbar: theme · Settings · About
+
+Top-right of the window:
+
+- **☀ Light / 🌙 Dark** — switch between the warm-white light theme and the dark theme.
+- **⚙ Settings** — the **Explorer integration** panel: install or remove the right-click **"Search with InSearch"** entry for files and folders (per-user, `HKCU`, no admin needed). It shows whether the entry is installed and still points at this copy of InSearch. See [Installation](Installation#enable-the-explorer-search-with-insearch-entry).
+- **ℹ About** — the InSearch **version**, a link to [Struis ICT](https://struisict.com), the GitHub source, the MIT license, and a *Buy me a coffee ☕* link.
+
 ## CLI
 
 `insearch-cli` is a headless search harness:
