@@ -12,6 +12,12 @@ Yes — `pdf`, `docx`, and `xls`/`xlsx`/`ods` are decoded to text and searched. 
 **What's "block" mode?**
 One result per timestamp-to-timestamp log block instead of per line — so a match inside a multi-line stack trace shows the whole block. See [Usage](Usage#line-vs-block).
 
+**Can I search a specific date range inside a big log file?**
+Yes — open **⚑ Filters → Entry time** and set a *from/to* range (date, with optional `HH:MM`, or use the 📅 calendar). InSearch filters by the timestamp *inside* each matching line/block, so a multi-day log is sliced down to just the entries in your window. This is different from **File date**, which filters on the file's last-modified time. See [Usage](Usage#file-date-vs-entry-time).
+
+**Do saved searches remember my filters?**
+Yes. **★ Saved** stores the query, options, **filters**, and folders; loading it restores them all (replacing whatever filters you currently have set).
+
 **Does InSearch build an index or run in the background?**
 No. Searches run on demand over the folders you pick; there's no daemon and no index to maintain.
 

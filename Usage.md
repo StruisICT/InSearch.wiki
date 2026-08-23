@@ -35,17 +35,32 @@ Regex mode uses Rust's `regex` engine (the same one as ripgrep): character class
 
 ## Filters
 
-Open **⚑ Filters** to narrow *which files* are searched (this also speeds up scans):
+Open **⚑ Filters** to narrow a search. Every filter is **empty by default and self-activating** — a blank field is ignored, so you only fill in the ones you need. Filters are kept for the session (not written to disk unless you **Save** the search). Every date field accepts `YYYY-MM-DD` with an optional `HH:MM`, and each has a 📅 **calendar** button.
 
-- **Name** — glob (`*.log`) or regex,
-- **Extensions** — include and/or exclude lists,
-- **Size** — min/max (KB),
-- **Modified** — within the last N days.
+| Filter | Narrows to… |
+|---|---|
+| **Name** | files matching a glob (`*.log`); click the **`.*`** chip to switch that pattern to regex |
+| **Type** | only these extensions, and/or *not* these |
+| **Size KB** | a min–max size range |
+| **Recent** | files modified within the last N days |
+| **File date** | files whose **last-modified** time is in an *after → before* window |
+| **Entry time** | log entries whose **in-content** timestamp is in a *from → to* window |
+
+### File date vs. Entry time
+
+These answer different questions:
+
+- **File date** filters on the file's **modification time** — i.e. which *files* to search.
+- **Entry time** filters on the **timestamp written inside each match** (ISO-8601, syslog, `MM/DD/YYYY`, or epoch) — i.e. which *log entries* to keep. It slices a multi-day log down to just the lines/blocks in your window, regardless of when the file was last written. (In **Line** mode, lines without their own timestamp are dropped while this filter is active; in **Block** mode, a block inherits its opening timestamp.)
+
+Once an Entry-time bound is set, a **`⚡ skip files older than "from"`** toggle appears — an optional accelerator that skips any file whose modified time predates the lower bound (its newest entry can't be in range) *without reading it*. Turn it off if file timestamps aren't reliable (e.g. copied or touched files).
 
 ## Working with results
 
-- **Double-click** a row to open the file in its default app.
-- **Right-click** for: *Open*, *Reveal in file manager*, *Copy path*, *Copy matched text*.
+Switch the results **View** between **Compact** (File · Line · Match) and **Detailed**, which adds **Folder**, **Size**, and **Modified** columns. (Metadata is read lazily for the rows on screen, so Compact searches stay fast.)
+
+- **Double-click** a file name — or anywhere on its row — to open the file in its default app.
+- **Right-click** a result for: *Open*, *Reveal in file manager*, *Copy path*, *Copy matched text*, *Copy result* (`path:line: text`), and *Copy all results*.
 - **Export** the visible results to **CSV**, **JSON**, or **plain text**.
 - **Filter results** — a box that narrows the current list without re-searching.
 - The status bar shows the match count, files scanned, and elapsed time.
@@ -53,7 +68,7 @@ Open **⚑ Filters** to narrow *which files* are searched (this also speeds up s
 ## Recent & saved searches
 
 - **🕘 Recent** — reuse a recent query.
-- **★ Saved** — save the current query + options + folders under a name and restore it later. Recents and saved searches persist between sessions.
+- **★ Saved** — save the current query, options, **filters**, and folders under a name and restore it all later. Loading a saved search replaces your current filters with the saved set (and opens the Filters panel if it carries any). Recents and saved searches persist between sessions.
 
 ## CLI
 

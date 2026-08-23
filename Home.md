@@ -20,8 +20,8 @@ InSearch finds files on disk **and** searches *inside* them, streaming matches a
 | **Search** | live search-as-you-type · watch-folders (log-tailing) · line & timestamp-block modes |
 | **Query** | substring · regex · all-words (AND) · any-words (OR) · exclude (NOT) · whole-word · case modes · match highlighting |
 | **Formats** | plain text/logs, plus `pdf`, `docx`, `xls`/`xlsx`/`ods` |
-| **Filters** | filename glob/regex · extension · size · modified date |
-| **Results** | open / reveal / copy · export CSV·JSON·text · in-place filter · recent + saved searches |
+| **Filters** | filename glob/regex · extension · size · file date/time · **log entry-time** (in-content timestamp) — all opt-in, with calendar pickers |
+| **Results** | compact / detailed views · double-click to open · reveal · copy line / copy-all · export CSV·JSON·text · in-place filter · recent + saved searches (filters included) |
 | **Integration** | Explorer "Search with InSearch" (files & folders) · dark + warm-white light themes |
 | **Platforms** | Windows (MSI + exe), Linux (portable tarball) |
 | **License** | MIT |
