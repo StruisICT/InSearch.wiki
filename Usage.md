@@ -59,6 +59,8 @@ Once an Entry-time bound is set, a **`⚡ skip files older than "from"`** toggle
 
 Switch the results **View** between **Compact** (File · Line · Match) and **Detailed**, which adds **Folder**, **Size**, and **Modified** columns. (Metadata is read lazily for the rows on screen, so Compact searches stay fast.)
 
+![Detailed results view](https://raw.githubusercontent.com/wiki/StruisICT/InSearch/detailed-view.png)
+
 - **Double-click** a file name — or anywhere on its row — to open the file in its default app.
 - **Right-click** a result for: *Open*, *Reveal in file manager*, *Copy path*, *Copy matched text*, *Copy result* (`path:line: text`), and *Copy all results*.
 - **Export** the visible results to **CSV**, **JSON**, or **plain text**.

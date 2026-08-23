@@ -4,6 +4,9 @@
 
 InSearch finds files on disk **and** searches *inside* them, streaming matches as it goes. It's built for logs and documents: search plain text (`txt`, `xml`, `json`, `log`, …) plus `pdf`, `docx`, and `xls`/`xlsx`/`ods`, with matches reported **per line** or **per timestamp-to-timestamp block**. Everything runs locally — no accounts, no network.
 
+![InSearch — detailed results view](https://raw.githubusercontent.com/wiki/StruisICT/InSearch/detailed-view.png)
+*The Detailed results view: file, folder, size, and modified time alongside each match.*
+
 ## Pages
 
 - **[Installation](Installation)** — MSI, standalone exe, Linux, and the Explorer right-click entry
