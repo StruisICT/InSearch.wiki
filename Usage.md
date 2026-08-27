@@ -98,13 +98,30 @@ Alongside recent and saved searches, InSearch remembers your **theme**, **result
 
 ## CLI
 
-`insearch-cli` is a headless search harness:
+`insearch-cli` exposes the engine for scripting:
 
 ```sh
-insearch-cli <pattern> <root> [more roots...] [--regex] [--gitignore]
+insearch-cli <pattern> [roots...] [options]
 ```
 
-It prints `path:line: text` for each match and is pipe-friendly (works with `head`, `grep -q`, etc.).
+By default it prints `path:line: text` (pipe-friendly — works with `head`, `grep -q`, etc.), exiting 0 on a match and 1 on none.
+
+| Group | Flags |
+|---|---|
+| **Query** | `--regex` · `--all-words` · `--any-words` · `--exclude "a b"` · `--whole-word` · `--case-sensitive` · `--ignore-case` · `--block` · `--gitignore` |
+| **File filters** | `--name <glob>` · `--name-regex` · `--ext <a,b>` · `--exclude-ext <a,b>` · `--min-kb <n>` · `--max-kb <n>` · `--days <n>` · `--after <when>` · `--before <when>` |
+| **Entry time** | `--entry-after <when>` · `--entry-before <when>` (`<when>` = `YYYY-MM-DD` or `'YYYY-MM-DD HH:MM:SS'`, local) |
+| **Output** | `--json` (JSONL) · `--count` · `-l`/`--files-with-matches` |
+
+```sh
+# count ERRORs in today's logs, only .log files
+insearch-cli ERROR C:\logs --ext log --count
+
+# JSON lines for entries timestamped in a window
+insearch-cli timeout C:\logs --entry-after 2026-08-01 --json
+```
+
+Run `insearch-cli --help` for the full list.
 
 ---
 © Struis ICT — <https://struisict.com> · [Buy me a coffee ☕](https://buymeacoffee.com/struis112)
