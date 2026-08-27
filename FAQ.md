@@ -21,6 +21,12 @@ Yes — open **⚑ Filters → Entry time** and set a *from/to* range (date, wit
 **Do saved searches remember my filters?**
 Yes. **★ Saved** stores the query, options, **filters**, and folders; loading it restores them all (replacing whatever filters you currently have set).
 
+**Does InSearch remember my settings and folders?**
+Yes. Your theme, result view (Compact/Detailed), last-used folders, and the window size/position are restored on the next launch — on top of your recent and saved searches. See [Usage](Usage#remembered-settings).
+
+**What keyboard shortcuts are there?**
+**Ctrl+F** focuses the search box, **Ctrl+L** toggles Live/Watch, and **Esc** closes an open calendar/dialog popup (or clears the query if none is open). See [Usage](Usage#keyboard-shortcuts).
+
 **Does InSearch build an index or run in the background?**
 No. Searches run on demand over the folders you pick; there's no daemon and no index to maintain.
 

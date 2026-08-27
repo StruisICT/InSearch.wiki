@@ -2,6 +2,8 @@
 
 Add one or more **folders**, type a query, and matches stream in as InSearch walks the tree and searches inside each file. Results appear in a **File / Line / Match** table with the matched text highlighted.
 
+The query area runs **Search → Exclude → Folders**, then a divider, then **🕘 Recent / ★ Saved / Save**; the match-mode and case options plus **⚑ Filters** sit on the row below.
+
 ## Search modes
 
 Pick a **match mode** from the dropdown:
@@ -32,6 +34,8 @@ Regex mode uses Rust's `regex` engine (the same one as ripgrep): character class
 
 - **Live** — search-as-you-type; each change re-scans the chosen folders.
 - **Watch** — keep results live as files change. New matches in growing logs appear automatically (log-tailing); removed files drop out.
+
+Watch applies the **same file filters and the entry-time filter** as Live, so a watched view stays scoped to exactly what you'd see in a one-off search.
 
 ## Filters
 
@@ -79,6 +83,18 @@ Top-right of the window:
 - **☀ Light / 🌙 Dark** — switch between the warm-white light theme and the dark theme.
 - **⚙ Settings** — the **Explorer integration** panel: install or remove the right-click **"Search with InSearch"** entry for files and folders (per-user, `HKCU`, no admin needed). It shows whether the entry is installed and still points at this copy of InSearch. See [Installation](Installation#enable-the-explorer-search-with-insearch-entry).
 - **ℹ About** — the InSearch **version**, a link to [Struis ICT](https://struisict.com), the GitHub source, the MIT license, and a *Buy me a coffee ☕* link.
+
+### Keyboard shortcuts
+
+| Shortcut | Action |
+|---|---|
+| **Ctrl+F** | focus the search box |
+| **Ctrl+L** | toggle **Live / Watch** |
+| **Esc** | close an open calendar/dialog popup, otherwise clear the query |
+
+## Remembered settings
+
+Alongside recent and saved searches, InSearch remembers your **theme**, **result view** (Compact/Detailed), **last-used folders**, and the **window size and position** across sessions — reopen it and you pick up where you left off.
 
 ## CLI
 
