@@ -31,7 +31,10 @@ Yes. Your theme, result view (Compact/Detailed), last-used folders, and the wind
 No. Searches run on demand over the folders you pick; there's no daemon and no index to maintain.
 
 **Does it send anything over the network?**
-No. InSearch is entirely local — no telemetry, no update checks. See [Security & privacy](Security-and-Privacy).
+No telemetry, ever — your queries, results, and files never leave your machine. The only optional network feature is the update check below, which is off until you opt in. See [Security & privacy](Security-and-Privacy).
+
+**Does InSearch check for updates?**
+Only if you let it. On first run it asks once whether to check automatically (**off** unless you say yes), and you can flip it any time in **ℹ About → Automatically check on startup**. When on, it just asks `github.com` over HTTPS whether a newer release exists and, if so, points you at `winget upgrade StruisICT.InSearch` or the releases page — it never downloads or installs anything. You can also check on demand with **ℹ About → Check for updates**.
 
 **Why are some results capped?**
 The UI holds up to 10,000 matches to stay responsive; refine your query (or use the *Filter results* box) to narrow down.

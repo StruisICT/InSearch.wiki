@@ -4,7 +4,8 @@ InSearch reads files you point it at — often logs and documents from other peo
 
 ## Local only
 
-- **No network.** InSearch does not phone home, check for updates, or send your queries or results anywhere. Everything happens on your machine.
+- **Offline by default.** InSearch never sends your queries, results, files, or any telemetry — those always stay on your machine.
+- **The one optional network feature is the opt-in update check.** It's **off until you say yes** to a one-time prompt (and you can turn it off any time in **ℹ About**). When on, it occasionally asks `github.com` over HTTPS whether a newer *release version* exists — it **downloads and installs nothing**, and sends nothing about you or your searches. It uses the operating system's own HTTPS stack (WinHTTP/Schannel), so no third-party HTTP/TLS library is bundled. See the [FAQ](FAQ#does-insearch-check-for-updates).
 - **No indexing service.** There's no background daemon; searches run on demand over the folders you choose.
 
 ## Handling untrusted files
