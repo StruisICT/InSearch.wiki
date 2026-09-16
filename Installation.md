@@ -8,6 +8,13 @@ Pre-built binaries are attached to every [GitHub Release](https://github.com/Str
 
 **Standalone** — prefer no installer? Download `InSearch.exe` (the GUI) and/or `insearch-cli.exe` and run them from anywhere.
 
+### Requirements
+
+- **Windows 10 or 11** (64-bit). No Visual C++ Redistributable needed — the binaries are self-contained.
+- **No GPU required** (from 0.7.0). The GUI renders through DirectX 12 and falls back to **WARP**, Windows' built-in CPU renderer, when there is no GPU — so it runs on **virtual machines** (Hyper-V, VMware, cloud VMs), **Windows Sandbox**, servers on the Basic Display Adapter, and **RDP** sessions without hardware acceleration. With a GPU it uses the GPU. **ℹ About → Renderer** shows which one is active.
+- Advanced: `InSearch.exe --renderer glow` uses the older OpenGL path; `--software-gpu` forces WARP even with a GPU (useful when a graphics driver misbehaves). Environment variables `INSEARCH_RENDERER=glow|wgpu` and `INSEARCH_SOFTWARE_GPU=1` do the same.
+- Truly headless sessions (a service account, SSH without a desktop) have no window to draw into — use `insearch-cli` there.
+
 > **winget** — a manifest has been submitted to the community repository (pending moderator review). Once merged: `winget install StruisICT.InSearch`.
 
 ### Enable the Explorer "Search with InSearch" entry
@@ -29,7 +36,7 @@ tar -xzf InSearch-linux-x86_64.tar.gz
 ./insearch-cli --help # the CLI
 ```
 
-The GUI needs the usual desktop libraries (GTK, wayland/x11, OpenGL); on a headless box use `insearch-cli`.
+The GUI needs the usual desktop libraries (GTK, wayland/x11, OpenGL). A GPU is not required: Mesa's `llvmpipe` provides software OpenGL on practically every distro, so GPU-less Linux VMs with a desktop work too. On a headless box use `insearch-cli`.
 
 ## Updating
 

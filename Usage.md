@@ -44,11 +44,21 @@ Open **⚑ Filters** to narrow a search. Every filter is **empty by default and 
 | Filter | Narrows to… |
 |---|---|
 | **Name** | files matching a glob (`*.log`); click the **`.*`** chip to switch that pattern to regex |
-| **Type** | only these extensions, and/or *not* these |
+| **Type** | only these extensions, and/or *not* these — **Save as default** (from 0.7.0) remembers the *not these* list for every new search; see [Search defaults](#search-defaults) |
 | **Size KB** | a min–max size range |
 | **Recent** | files modified within the last N days |
 | **File date** | files whose **last-modified** time is in an *after → before* window |
 | **Entry time** | log entries whose **in-content** timestamp is in a *from → to* window |
+
+### Search defaults
+
+From 0.7.0, three settings apply to **every** search and are remembered across sessions:
+
+- **Excluded types** — a global list of extensions (e.g. `dll, exe, png, jpg, zip`) pre-filled into the **Type → not these** filter at launch. Set it with **Save as default** next to that filter, or edit/clear it under **⚙ Settings → Search defaults** (**Apply now** pushes it into the current search). A **saved search with its own exclusion list wins**; one saved without any falls back to the default.
+- **Skip hidden** (options row) — skips dot-prefixed files and folders (`.git`, `.cache`, …) and, on Windows, anything with the *Hidden* attribute.
+- **Skip system folders** (options row) — when searching a whole drive, prunes the Windows-owned folders at the drive root: `Windows`, `Program Files`, `Program Files (x86)`, `ProgramData`, `PerfLogs`, `Recovery`, `$Recycle.Bin`, `System Volume Information` and similar. Only folders **directly under a drive root** are affected, and a folder you add explicitly is always searched — a project's own `src\Windows` is never skipped.
+
+The **⚑ Filters** toggle shows a **•** whenever any filter is set, so a pre-filled default exclusion is never invisible. Watch mode honours all three as well.
 
 ### File date vs. Entry time
 
@@ -81,8 +91,8 @@ Switch the results **View** between **Compact** (File · Line · Match) and **De
 Top-right of the window:
 
 - **☀ Light / 🌙 Dark** — switch between the warm-white light theme and the dark theme.
-- **⚙ Settings** — the **Explorer integration** panel: install or remove the right-click **"Search with InSearch"** entry for files and folders (per-user, `HKCU`, no admin needed). It shows whether the entry is installed and still points at this copy of InSearch. See [Installation](Installation#enable-the-explorer-search-with-insearch-entry).
-- **ℹ About** — the InSearch **version**, a link to [Struis ICT](https://struisict.com), the GitHub source, the MIT license, and a *Buy me a coffee ☕* link.
+- **⚙ Settings** — the **Explorer integration** panel: install or remove the right-click **"Search with InSearch"** entry for files and folders (per-user, `HKCU`, no admin needed). It shows whether the entry is installed and still points at this copy of InSearch. See [Installation](Installation#enable-the-explorer-search-with-insearch-entry). Below it, **Search defaults** holds the global excluded-types list (see [Search defaults](#search-defaults)).
+- **ℹ About** — the InSearch **version**, the active **Renderer** (e.g. *DirectX 12 · your GPU*, or *Microsoft Basic Render Driver — software rendering* on a machine without one), a link to [Struis ICT](https://struisict.com), the GitHub source, the MIT license, and a *Buy me a coffee ☕* link.
 
 ### Keyboard shortcuts
 
@@ -94,7 +104,7 @@ Top-right of the window:
 
 ## Remembered settings
 
-Alongside recent and saved searches, InSearch remembers your **theme**, **result view** (Compact/Detailed), **last-used folders**, and the **window size and position** across sessions — reopen it and you pick up where you left off.
+Alongside recent and saved searches, InSearch remembers your **theme**, **result view** (Compact/Detailed), **last-used folders**, the **window size and position**, and (from 0.7.0) the [search defaults](#search-defaults) — excluded types, *Skip hidden*, *Skip system folders* — across sessions. Reopen it and you pick up where you left off.
 
 ## CLI
 
@@ -108,10 +118,11 @@ By default it prints `path:line: text` (pipe-friendly — works with `head`, `gr
 
 | Group | Flags |
 |---|---|
-| **Query** | `--regex` · `--all-words` · `--any-words` · `--exclude "a b"` · `--whole-word` · `--case-sensitive` · `--ignore-case` · `--block` · `--gitignore` |
+| **Query** | `--regex` · `--all-words` · `--any-words` · `--exclude "a b"` · `--whole-word` · `--case-sensitive` · `--ignore-case` · `--block` · `--gitignore` · `--no-hidden` · `--skip-system-dirs` |
 | **File filters** | `--name <glob>` · `--name-regex` · `--ext <a,b>` · `--exclude-ext <a,b>` · `--min-kb <n>` · `--max-kb <n>` · `--days <n>` · `--after <when>` · `--before <when>` |
 | **Entry time** | `--entry-after <when>` · `--entry-before <when>` (`<when>` = `YYYY-MM-DD` or `'YYYY-MM-DD HH:MM:SS'`, local) |
 | **Output** | `--json` (JSONL) · `--count` · `-l`/`--files-with-matches` |
+| **Info** | `--version` / `-V` · `--help` |
 
 ```sh
 # count ERRORs in today's logs, only .log files
@@ -119,6 +130,9 @@ insearch-cli ERROR C:\logs --ext log --count
 
 # JSON lines for entries timestamped in a window
 insearch-cli timeout C:\logs --entry-after 2026-08-01 --json
+
+# whole-drive search that skips Windows system folders and hidden files
+insearch-cli "connection refused" C:\ --skip-system-dirs --no-hidden --ext log -l
 ```
 
 Run `insearch-cli --help` for the full list.

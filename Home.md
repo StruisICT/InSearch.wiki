@@ -23,10 +23,10 @@ InSearch finds files on disk **and** searches *inside* them, streaming matches a
 | **Search** | live search-as-you-type · watch-folders (log-tailing) · line & timestamp-block modes |
 | **Query** | substring · regex · all-words (AND) · any-words (OR) · exclude (NOT) · whole-word · case modes · match highlighting |
 | **Formats** | plain text/logs, plus `pdf`, `docx`, `xls`/`xlsx`/`ods` |
-| **Filters** | filename glob/regex · extension · size · file date/time · **log entry-time** (in-content timestamp) — all opt-in, with calendar pickers |
+| **Filters** | filename glob/regex · extension · size · file date/time · **log entry-time** (in-content timestamp) — all opt-in, with calendar pickers · remembered **search defaults**: excluded types, skip hidden, skip Windows system folders |
 | **Results** | compact / detailed views · double-click to open · reveal · copy line / copy-all · export CSV·JSON·text · in-place filter · recent + saved searches (filters included) |
 | **Integration** | Explorer "Search with InSearch" (files & folders) · dark + warm-white light themes · in-app About (version, links) |
-| **Platforms** | Windows (MSI + exe), Linux (portable tarball) |
+| **Platforms** | Windows 10/11 (MSI + exe; **no GPU needed** — runs on VMs, Windows Sandbox and RDP via DirectX 12 + WARP), Linux (portable tarball) |
 | **License** | MIT |
 | **Source** | <https://github.com/StruisICT/InSearch> |
 
